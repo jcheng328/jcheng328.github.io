@@ -3,7 +3,8 @@ import Site from "../layouts/Site.astro";
 import Paper from "../layouts/Paper.astro";
 import profile from "../data/profile.json";
 
-const papersUrl = import.meta.env.BASE_URL.replace(/\/?$/, "/") + "papers/";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const papersUrl = base + "papers/";
 const selected = profile.papers.filter((paper) => paper.featured).sort((a, b) => b.year - a.year);
 ---
 <Site title="Home">
@@ -34,7 +35,7 @@ const selected = profile.papers.filter((paper) => paper.featured).sort((a, b) =>
           <h2 id="selected-work">Selected Work</h2>
           {profile.selectedWork.map((work) => (
             <article class="work-entry">
-              <h3><a href={work.url}>{work.title}</a></h3>
+              <h3><a href={work.slug ? `${base}work/${work.slug}/` : work.url}>{work.title}</a></h3>
               <p class="work-meta">{work.organization} · {work.dates}</p>
               <p>{work.description}</p>
             </article>

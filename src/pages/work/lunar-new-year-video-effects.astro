@@ -1,0 +1,77 @@
+---
+import Site from "../../layouts/Site.astro";
+import profile from "../../data/profile.json";
+
+const work = profile.selectedWork.find(({ slug }) => slug === "lunar-new-year-video-effects");
+if (!work) throw new Error("Missing the Lunar New Year project in profile.json");
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<Site title={work.title} description={work.description}>
+  <article class="project">
+    <header>
+      <p class="back"><a href={`${base}#selected-work`}>Selected Work</a></p>
+      <h1>{work.title}</h1>
+      <p class="project-meta">{work.organization} · {work.dates}</p>
+    </header>
+
+    <p>
+      For Lunar New Year in 2021, Douyin released three camera effects that turned live video
+      into paper-cut art, cartoon portraits, or animations of everyday objects. ByteDance reported
+      that creators used the three effects in more than 40 million videos, which together received
+      more than 4 billion views.
+    </p>
+
+    <section aria-labelledby="my-contribution">
+      <h2 id="my-contribution">My contribution</h2>
+      <p>I helped develop one of the three effects during my time at ByteDance.</p>
+    </section>
+
+    <section aria-labelledby="how-the-effects-worked">
+      <h2 id="how-the-effects-worked">How the effects worked</h2>
+      <dl>
+        <dt>Paper-cut video <span lang="zh">（好运剪纸）</span></dt>
+        <dd>
+          The team used conventional image processing to turn cartoon portraits into paper-cut-style
+          training examples. A generative adversarial network (GAN) then stylized each camera frame,
+          including the background. The team used pruning and distillation to reduce the model’s
+          compute and memory requirements on phones.
+        </dd>
+
+        <dt>Cartoon portraits <span lang="zh">（新春萌漫）</span></dt>
+        <dd>
+          Designers drew cartoon versions of selected photos to provide paired training data for the
+          GAN. Open mouths were uncommon in the training set, so the effect used facial landmarks to
+          place a drawn mouth when the subject opened theirs.
+        </dd>
+
+        <dt>Animated objects <span lang="zh">（万物来拜年）</span></dt>
+        <dd>
+          An object segmentation model isolated the subject. The effect found points on its outline
+          for attaching arms and legs, then fitted a template animation to its shape. A smaller
+          segmentation model ran during preview and a higher-quality model ran at capture.
+        </dd>
+      </dl>
+    </section>
+
+    <footer class="source">
+      <p>
+        The technical details and usage figures come from ByteDance’s March 2021 engineering
+        article. <a href={work.url}>Read the original article in Chinese on Zhihu</a>.
+      </p>
+    </footer>
+  </article>
+</Site>
+
+<style>
+  .project { max-width: 43rem; }
+  .back, .project-meta, .source { color: #56514a; font-size: .9rem; }
+  .back { margin-bottom: 1.1rem; }
+  .project-meta { margin-bottom: 1.4rem; }
+  section { margin-top: 1.75rem; }
+  dl { margin: 0; }
+  dt { font-weight: bold; }
+  dt span { font-weight: normal; }
+  dd { margin: .2rem 0 1rem; }
+  .source { margin-top: 1.75rem; padding-top: .8rem; border-top: 1px solid #dcd6cc; }
+</style>

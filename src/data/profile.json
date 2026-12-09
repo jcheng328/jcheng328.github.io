@@ -10,10 +10,11 @@
   },
   "selectedWork": [
     {
+      "slug": "lunar-new-year-video-effects",
       "title": "Lunar New Year video effects",
       "organization": "ByteDance (Douyin), China",
       "dates": "Aug 2020 – Aug 2021",
-      "description": "I contributed to one of the three Douyin effects featured in ByteDance’s technical write-up.",
+      "description": "I contributed to one of three interactive video effects released for Lunar New Year on Douyin.",
       "url": "https://zhuanlan.zhihu.com/p/354132633"
     }
   ],
