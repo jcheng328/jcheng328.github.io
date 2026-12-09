@@ -6,6 +6,22 @@ const work = profile.selectedWork.find(({ slug }) => slug === "lunar-new-year-vi
 if (!work) throw new Error("Missing the Lunar New Year project in profile.json");
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const demos = [
+  {
+    file: "paper-cut.mp4",
+    title: "Paper-cut video",
+    name: "好运剪纸",
+    width: 600,
+    height: 1066,
+  },
+  {
+    file: "cartoon-portrait.mp4",
+    title: "Cartoon portraits",
+    name: "新春萌漫",
+    width: 544,
+    height: 960,
+  },
+];
 ---
 <Site title={work.title} description={work.description}>
   <article class="project">
@@ -14,6 +30,29 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
       <h1>{work.title}</h1>
       <p class="project-meta">{work.organization} · {work.dates}</p>
     </header>
+
+    <section class="demos" aria-labelledby="product-demos">
+      <h2 id="product-demos">Product demos</h2>
+      <div class="demo-grid">
+        {demos.map(({ file, title, name, width, height }) => (
+          <figure>
+            <video
+              src={`${base}media/lunar-new-year/${file}#t=0.01`}
+              width={width}
+              height={height}
+              aria-label={title}
+              controls
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <figcaption>{title} <span lang="zh">（{name}）</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="demo-credit">Original demos from <a href={work.url}>ByteDance’s engineering article</a>.</p>
+    </section>
 
     <p>
       For Lunar New Year in 2021, Douyin released three camera effects that turned live video
@@ -69,6 +108,12 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
   .back { margin-bottom: 1.1rem; }
   .project-meta { margin-bottom: 1.4rem; }
   section { margin-top: 1.75rem; }
+  .demos { margin: 0 0 1.5rem; }
+  .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; max-width: 27rem; }
+  .demo-grid figure { margin: 0; }
+  .demo-grid video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #252321; border-radius: .25rem; }
+  .demo-grid figcaption { margin-top: .4rem; font-size: .92rem; }
+  .demo-credit { margin: .6rem 0 0; color: #56514a; font-size: .875rem; }
   dl { margin: 0; }
   dt { font-weight: bold; }
   dt span { font-weight: normal; }
